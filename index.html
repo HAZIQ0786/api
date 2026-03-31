@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebTools Hub - AI-Powered Tools Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: #f8f6ff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* HEADER / NAVIGATION */
+        header {
+            background: #ffffff;
+            padding: 15px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #666666;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #f8f6ff 0%, #f0ecff 100%);
+            padding: 80px 30px 60px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* CATEGORY BUTTONS */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .category-btn {
+            background: white;
+            border: 1px solid #e5e0f0;
+            padding: 14px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+            color: #666666;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .category-btn:hover {
+            border-color: #667eea;
+            background: #f8f6ff;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            font-size: 20px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #999999;
+            font-size: 13px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .hero-buttons a {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            padding: 80px 30px;
+            background: #ffffff;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: left;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #999999;
+            text-align: left;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #f8f6ff;
+            padding: 32px;
+            border-radius: 14px;
+            border: 1px solid #ede9f7;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.08);
+            border-color: #d8cff5;
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .feature-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: #999999;
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* TOOLS SECTION */
+        .tools-section {
+            padding: 80px 30px;
+            background: #f8f6ff;
+        }
+
+        .tools-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-group {
+            margin-bottom: 60px;
+        }
+
+        .category-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8ecf1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .category-icon {
+            font-size: 20px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #f0ecff;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(102, 126, 234, 0.12);
+            border-color: #ede9f7;
+        }
+
+        .tool-card:hover::before {
+            opacity: 1;
+        }
+
+        .tool-icon-large {
+            font-size: 48px;
+            margin-bottom: 14px;
+        }
+
+        .tool-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .tool-description {
+            font-size: 13px;
+            color: #999999;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-upcoming {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .status-beta {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        /* UPCOMING SECTION */
+        .upcoming {
+            padding: 80px 30px;
+            background: #ffffff;
+        }
+
+        .upcoming-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .upcoming-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .upcoming-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .upcoming-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .upcoming-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .upcoming-group {
+            margin-bottom: 50px;
+        }
+
+        .upcoming-header {
+            font-size: 16px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8ecf1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .upcoming-card {
+            background: white;
+            padding: 40px 32px;
+            border-radius: 14px;
+            border: 2px dashed #d5d0e5;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+        }
+
+        .upcoming-card:hover {
+            border-style: solid;
+            border-color: #667eea;
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(102, 126, 234, 0.15);
+            background: #f9f8ff;
+        }
+
+        .upcoming-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .upcoming-name {
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 17px;
+            letter-spacing: -0.3px;
+        }
+
+        .upcoming-desc {
+            font-size: 13px;
+            color: #999999;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .coming-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 60px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button-white {
+            background: white;
+            color: #667eea;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 15px;
+        }
+
+        .cta-button-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f1419;
+            color: #e0e0e0;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 1px solid #252d3d;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #252d3d;
+            padding-top: 20px;
+            color: #808080;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-stats {
+                gap: 30px;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 15px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f8f6ff;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #5568d3 0%, #6b3d8f 100%);
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-container">
+        <div class="logo">
+            ⚡ WebTools Hub
+        </div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#tools">Tools</a>
+            <a href="#upcoming">Upcoming</a>
+            <a href="Main.html" class="cta-button">Launch Dashboard</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-icon">✨🔧💡🎨🚀</div>
+        <h1>Discover the Best <span style="color: #667eea;">AI Tools</span> & Resources</h1>
+        <p>A growing directory of 6+ active tools and 10+ coming soon, updated regularly for the community.</p>
+        
+        <div class="category-grid">
+            <button class="category-btn"><span class="category-icon">⚡</span>AI Tools</button>
+            <button class="category-btn"><span class="category-icon">💡</span>Inspiration</button>
+            <button class="category-btn"><span class="category-icon">⭐</span>Icons</button>
+            <button class="category-btn"><span class="category-icon">🎨</span>Illustrations</button>
+            <button class="category-btn"><span class="category-icon">🖌️</span>Mock UI Kits</button>
+            <button class="category-btn"><span class="category-icon">📊</span>Stock Photos</button>
+            <button class="category-btn"><span class="category-icon">📚</span>Learning</button>
+            <button class="category-btn"><span class="category-icon">👥</span>Community</button>
+            <button class="category-btn"><span class="category-icon">📑</span>Blogs & Mags</button>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">6+</div>
+                <div class="stat-label">Active Tools</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Upcoming</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Possibilities</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED TOOLS SECTION -->
+<section class="features" id="features">
+    <div class="features-container">
+        <h2 class="section-title">Featured AI Tools</h2>
+        <p class="section-subtitle">Powerful tools to enhance your productivity and creativity</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-name">Lightning Fast</div>
+                <div class="feature-desc">Experience instant results with optimized AI processing</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-name">Beautiful Design</div>
+                <div class="feature-desc">Clean, modern interface that's easy to use and pleasant</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <div class="feature-name">Secure & Private</div>
+                <div class="feature-desc">Your data is protected with advanced security</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <div class="feature-name">Always Growing</div>
+                <div class="feature-desc">New tools added regularly based on user feedback</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <div class="feature-name">AI Powered</div>
+                <div class="feature-desc">Powered by Google's advanced Gemini AI model</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-name">Free to Use</div>
+                <div class="feature-desc">No credit card required. Start immediately</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TOOLS SECTION -->
+<section class="tools-section" id="tools">
+    <div class="tools-container">
+        <h2 class="section-title">Featured Tools</h2>
+        <p class="section-subtitle">Powerful AI tools ready to use right now</p>
+        
+        <!-- AI TOOLS CATEGORY -->
+        <div class="category-group">
+            <div class="category-header">
+                <span class="category-icon">⚡</span>
+                <span>AI Tools</span>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon-large">✍️</div>
+                    <div class="tool-name">Text Generator</div>
+                    <div class="tool-description">Generate high-quality content and creative ideas instantly</div>
+                    <span class="status-badge">Active</span>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon-large">📝</div>
+                    <div class="tool-name">Content Summarizer</div>
+                    <div class="tool-description">Quickly summarize long articles and documents</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon-large">💻</div>
+                    <div class="tool-name">Code Analyzer</div>
+                    <div class="tool-description">Analyze, debug, and explain code instantly</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon-large">🌐</div>
+                    <div class="tool-name">Translator</div>
+                    <div class="tool-description">Translate into 50+ languages with accuracy</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon-large">📧</div>
+                    <div class="tool-name">Email Composer</div>
+                    <div class="tool-description">Write professional emails for any occasion</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon-large">💡</div>
+                    <div class="tool-name">Idea Generator</div>
+                    <div class="tool-description">Get creative ideas for projects, content, and business</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSPIRATION CATEGORY -->
+        <div class="category-group">
+            <div class="category-header">
+                <span class="category-icon">✨</span>
+                <span>Inspiration</span>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon-large">🎨</div>
+                    <div class="tool-name">Design Ideas</div>
+                    <div class="tool-description">Get design inspiration, color palettes, and typography</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon-large">📰</div>
+                    <div class="tool-name">Content Ideas</div>
+                    <div class="tool-description">Generate engaging content topics and strategies</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ICONS CATEGORY -->
+        <div class="category-group">
+            <div class="category-header">
+                <span class="category-icon">⭐</span>
+                <span>Icons & Graphics</span>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon-large">⭐</div>
+                    <div class="tool-name">Icon Finder</div>
+                    <div class="tool-description">Find perfect icons and icon concepts for UI design</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEARNING CATEGORY -->
+        <div class="category-group">
+            <div class="category-header">
+                <span class="category-icon">📚</span>
+                <span>Learning & Development</span>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon-large">📚</div>
+                    <div class="tool-name">Learning Planner</div>
+                    <div class="tool-description">Create personalized learning paths and education plans</div>
+                    <span class="status-badge status-beta">Beta</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- UPCOMING SECTION -->
+<section class="upcoming" id="upcoming">
+    <div class="upcoming-container">
+        <h2 class="section-title">🚀 Coming Soon</h2>
+        <p class="section-subtitle">Exciting new tools under development. Stay tuned for amazing features!</p>
+        
+        <!-- AI TOOLS COMING SOON -->
+        <div class="upcoming-group">
+            <div class="upcoming-header">
+                <span class="category-icon">⚡</span>
+                <span>AI Tools Coming Soon</span>
+            </div>
+            <div class="upcoming-grid">
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">📊</div>
+                    <div class="upcoming-name">Data Analyzer</div>
+                    <div class="upcoming-desc">Analyze data and generate insightful reports</div>
+                    <span class="coming-badge">Q3 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🧠</div>
+                    <div class="upcoming-name">Knowledge Base</div>
+                    <div class="upcoming-desc">Chat with an AI trained on your documents</div>
+                    <span class="coming-badge">Q3 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🤖</div>
+                    <div class="upcoming-name">ChatBot Builder</div>
+                    <div class="upcoming-desc">Create custom AI chatbots for your website</div>
+                    <span class="coming-badge">Q4 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">✅</div>
+                    <div class="upcoming-name">Quality Checker</div>
+                    <div class="upcoming-desc">Verify content accuracy and completeness</div>
+                    <span class="coming-badge">Q2 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEDIA GENERATION COMING SOON -->
+        <div class="upcoming-group">
+            <div class="upcoming-header">
+                <span class="category-icon">🎬</span>
+                <span>Media & Content Generation</span>
+            </div>
+            <div class="upcoming-grid">
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🖼️</div>
+                    <div class="upcoming-name">Image Generator</div>
+                    <div class="upcoming-desc">Create stunning AI-generated images from text descriptions</div>
+                    <span class="coming-badge">Q2 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🎵</div>
+                    <div class="upcoming-name">Audio Generator</div>
+                    <div class="upcoming-desc">Convert text to natural-sounding audio and voice-overs</div>
+                    <span class="coming-badge">Q2 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🎬</div>
+                    <div class="upcoming-name">Video Generator</div>
+                    <div class="upcoming-desc">Create professional videos from scripts and images</div>
+                    <span class="coming-badge">Q3 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🔊</div>
+                    <div class="upcoming-name">Voice Cloner</div>
+                    <div class="upcoming-desc">Clone voices and create voice-overs</div>
+                    <span class="coming-badge">Q4 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUSINESS & MARKETING COMING SOON -->
+        <div class="upcoming-group">
+            <div class="upcoming-header">
+                <span class="category-icon">📈</span>
+                <span>Business & Marketing Tools</span>
+            </div>
+            <div class="upcoming-grid">
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">📱</div>
+                    <div class="upcoming-name">Social Media Manager</div>
+                    <div class="upcoming-desc">Create posts, captions, and content calendars</div>
+                    <span class="coming-badge">Q2 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🔍</div>
+                    <div class="upcoming-name">SEO Optimizer</div>
+                    <div class="upcoming-desc">Optimize content for search engines automatically</div>
+                    <span class="coming-badge">Q3 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">📈</div>
+                    <div class="upcoming-name">Business Analyst</div>
+                    <div class="upcoming-desc">Generate business reports and market insights</div>
+                    <span class="coming-badge">Q4 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🛍️</div>
+                    <div class="upcoming-name">E-commerce Assistant</div>
+                    <div class="upcoming-desc">Generate product descriptions and marketing copy</div>
+                    <span class="coming-badge">Q3 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDUCATION & DESIGN COMING SOON -->
+        <div class="upcoming-group">
+            <div class="upcoming-header">
+                <span class="category-icon">🎓</span>
+                <span>Education & Design</span>
+            </div>
+            <div class="upcoming-grid">
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🎓</div>
+                    <div class="upcoming-name">Learning Assistant</div>
+                    <div class="upcoming-desc">Personalized learning and tutoring for any subject</div>
+                    <span class="coming-badge">Q2 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🎨</div>
+                    <div class="upcoming-name">Design Assistant</div>
+                    <div class="upcoming-desc">Get design suggestions and create mockups</div>
+                    <span class="coming-badge">Q3 2026</span>
+                </div>
+
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🌍</div>
+                    <div class="upcoming-name">Localization Tool</div>
+                    <div class="upcoming-desc">Adapt content for different cultures and regions</div>
+                    <span class="coming-badge">Q3 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="cta-section-container">
+        <h2>Ready to Get Started?</h2>
+        <p>Access all tools for free. No credit card required.</p>
+        <a href="Main.html" class="cta-button-white">Launch Dashboard Now</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Product</h3>
+                <a href="#tools">Tools</a>
+                <a href="#upcoming">Upcoming Features</a>
+                <a href="Main.html">Dashboard</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Blog</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="README.md">Documentation</a>
+                <a href="QUICKSTART.md">Quick Start</a>
+                <a href="#">API Docs</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 WebTools Hub. All rights reserved. Powered by Google Gemini API.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Make tool cards clickable to navigate to dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+        const toolCards = document.querySelectorAll('.tools-grid .tool-card');
+        const tools = ['text-generator', 'summarizer', 'code-analyzer', 'translator', 'idea-generator', 'email-composer'];
+        
+        toolCards.forEach((card, index) => {
+            card.addEventListener('click', function() {
+                // Navigate to dashboard with tool selection
+                window.location.href = 'Main.html?tool=' + (tools[index] || 'text-generator');
+            });
+            
+            // Show pointer cursor on hover
+            card.style.cursor = 'pointer';
+        });
+
+        // Upcoming cards - show coming soon message
+        const upcomingCards = document.querySelectorAll('.upcoming-grid .upcoming-card');
+        upcomingCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const toolName = this.querySelector('.upcoming-name').textContent;
+                const date = this.querySelector('.coming-badge').textContent;
+                alert(toolName + ' is coming ' + date + '! Keep an eye out for updates.');
+            });
+            card.style.cursor = 'pointer';
+        });
+    });
+</script>
+
+</body>
+</html>
